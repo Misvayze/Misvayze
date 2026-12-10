@@ -1,24 +1,42 @@
-![Misvayze — Machine Learning & Computer Vision](assets/header.png)
+![Misvayze — Machine learning and computer vision. A crimson moon above contour-lined mountains.](assets/night-study.png)
 
-I study Data Science and build Python projects around images. What interests me most is the step between pixels and a decision. Can a program explain which cells belong to a puzzle cage? How much can a classifier learn from features extracted by hand?
+I study Data Science and build image-processing tools in Python. Two of my projects start with the same question: which details in an image are worth keeping? In a Sudoku grid, one missing dash changes the puzzle. In a retinal image, colour distributions and local gradients become inputs to a classifier.
 
-## Featured project · Killer Sudoku Vision
+## Selected work
 
-[![A Killer Sudoku screenshot beside the solution returned by the solver](assets/sudoku.jpg)](https://github.com/Misvayze/killer-sudoku-solver)
+### Killer Sudoku Vision
 
-One missed dash can merge two cages and change the entire puzzle. The pipeline checks all 144 borders between adjacent cells, groups the connected cells, then reads each cage sum with Tesseract. A constraint solver fills the grid and checks whether the recognized puzzle has a unique solution.
+[![A Killer Sudoku board before recognition and after solving](assets/sudoku.jpg)](https://github.com/Misvayze/killer-sudoku-solver)
 
-The project includes two reference boards, one with a transparent background. The image tests compare cage membership, sums and all 81 digits against the expected output. You can try the same examples from a terminal, a notebook or a Telegram bot.
+The program checks all 144 borders between neighbouring cells and reconstructs the cages from their dashed outlines. Tesseract reads the small sum in each cage. A constraint solver fills the grid and looks for a second solution before it accepts the first.
 
-[Explore the code and run the demo →](https://github.com/Misvayze/killer-sudoku-solver)
+A unique solution can still belong to a misread puzzle. To catch that case, the image tests compare cage membership, sums and all 81 digits against two reference boards, including one with a transparent background.
 
-## More projects
+[Run the example](https://github.com/Misvayze/killer-sudoku-solver#try-the-included-board) · [Read the solver](https://github.com/Misvayze/killer-sudoku-solver/blob/main/src/killer_sudoku/solver.py) · [Inspect the image tests](https://github.com/Misvayze/killer-sudoku-solver/blob/main/tests/test_images.py)
 
-| Project | What to look for |
-| --- | --- |
-| [Retina classification](https://github.com/Misvayze/retina-classification) | A classical ML experiment on fundus images. It compares logistic regression and a random forest using handcrafted image features. |
-| [Snake game](https://github.com/Misvayze/snake-game) | A small game in my collection of programming projects. |
+### Retinal image classification
 
-## Currently learning
+An educational experiment with handcrafted features. The notebook extracts intensity histograms, local block statistics, HSV channel means and Sobel gradients from fundus images. It fits a random forest and plots the most important features alongside their correlations. The notebook is a good place to see exactly how a pixel array becomes a row of training data.
 
-I'm working through classical ML, probability and linear algebra. My next experiment is to revisit the retinal image classifier, inspect the classes it confuses most often and document what changes when I adjust the input features.
+[Explore the notebook](https://github.com/Misvayze/retina-classification/blob/main/notebooks/Retinopathy.ipynb) · [Project overview](https://github.com/Misvayze/retina-classification)
+
+## Technical stack
+
+| Area | Tools used | Where to see them |
+| --- | --- | --- |
+| Image processing | Python, NumPy, SciPy, Pillow | [Grid detection and cage boundaries](https://github.com/Misvayze/killer-sudoku-solver/blob/main/src/killer_sudoku/vision.py) |
+| Text recognition | Tesseract OCR | [Clue crops and confidence-based retries](https://github.com/Misvayze/killer-sudoku-solver/blob/main/src/killer_sudoku/ocr.py) |
+| Classical ML | OpenCV, pandas, scikit-learn | [Image features and random forest](https://github.com/Misvayze/retina-classification/blob/main/notebooks/Retinopathy.ipynb) |
+| Exploration | Jupyter, Matplotlib, seaborn | [Feature rankings and correlation heatmap](https://github.com/Misvayze/retina-classification/blob/main/notebooks/Retinopathy.ipynb) |
+| Interfaces | Python CLI, Requests, Telegram Bot API | [Bot transport and image handling](https://github.com/Misvayze/killer-sudoku-solver/blob/main/src/killer_sudoku/telegram_bot.py) |
+| Testing and packaging | unittest, Docker Compose, GitHub Actions | [Tests](https://github.com/Misvayze/killer-sudoku-solver/tree/main/tests) · [Compose](https://github.com/Misvayze/killer-sudoku-solver/blob/main/compose.yaml) · [CI workflow](https://github.com/Misvayze/killer-sudoku-solver/blob/main/.github/workflows/ci.yml) |
+
+## Study notes
+
+I'm working through classical ML, probability and linear algebra. These are the questions I want to explore next:
+
+- **Model evaluation.** Which retinal classes does the model confuse most often, and how does recall change across classes?
+- **Feature engineering.** How much do Sobel gradients add over a colour-histogram baseline on the same validation split?
+- **Language models.** For a future retrieval experiment, can a simple text-search baseline find the passage that answers a question?
+
+More code: [Snake game](https://github.com/Misvayze/snake-game).
