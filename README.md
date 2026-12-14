@@ -33,7 +33,7 @@ An educational experiment with handcrafted features. The notebook extracts inten
 
 ## Learning roadmap
 
-![A white samurai breathing slowly in a windswept field](assets/samurai-study.gif)
+<img src="assets/samurai-panorama.gif" width="100%" alt="A white samurai breathing slowly in a windswept field">
 
 I've built a MySQL database and defined relationships between tables. I'm now studying classical machine learning, probability and linear algebra.
 
@@ -48,4 +48,3 @@ I've built a MySQL database and defined relationships between tables. I'm now st
 **Siege Coach** · Search guides by map, site and patch. Then suggest three operators based on the player's role and teammates' picks, with an explanation of what each choice adds to the team.
 
 **Learning game agents** · Start with [Snake](https://github.com/Misvayze/snake-game). Compare a random player, a rule-based player and a learning agent on the same starting seeds. Track their scores and record a match to see where the agent still struggles.
-
