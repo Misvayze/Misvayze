@@ -1,6 +1,6 @@
 ![Misvayze — Machine learning and computer vision. A crimson moon above contour-lined mountains.](assets/night-study.png)
 
-I study Data Science and build image-processing tools in Python. Two of my projects start with the same question: which details in an image are worth keeping? In a Sudoku grid, one missing dash changes the puzzle. In a retinal image, colour distributions and local gradients become inputs to a classifier.
+I study Data Science and build image-processing tools in Python. My next focus is natural language processing, starting with search for game guides. Two of my projects start with the same question: which details in an image are worth keeping? In a Sudoku grid, one missing dash changes the puzzle. In a retinal image, colour distributions and local gradients become inputs to a classifier.
 
 ## Selected work
 
@@ -31,12 +31,21 @@ An educational experiment with handcrafted features. The notebook extracts inten
 | Interfaces | Python CLI, Requests, Telegram Bot API | [Bot transport and image handling](https://github.com/Misvayze/killer-sudoku-solver/blob/main/src/killer_sudoku/telegram_bot.py) |
 | Testing and packaging | unittest, Docker Compose, GitHub Actions | [Tests](https://github.com/Misvayze/killer-sudoku-solver/tree/main/tests) · [Compose](https://github.com/Misvayze/killer-sudoku-solver/blob/main/compose.yaml) · [CI workflow](https://github.com/Misvayze/killer-sudoku-solver/blob/main/.github/workflows/ci.yml) |
 
-## Study notes
+## Learning roadmap
 
-I'm working through classical ML, probability and linear algebra. These are the questions I want to explore next:
+![A white samurai breathing slowly in a windswept field](assets/samurai-study.gif)
 
-- **Model evaluation.** Which retinal classes does the model confuse most often, and how does recall change across classes?
-- **Feature engineering.** How much do Sobel gradients add over a colour-histogram baseline on the same validation split?
-- **Language models.** For a future retrieval experiment, can a simple text-search baseline find the passage that answers a question?
+I've built a MySQL database and defined relationships between tables. I'm now studying classical machine learning, probability and linear algebra.
 
-More code: [Snake game](https://github.com/Misvayze/snake-game).
+| Next three months | Skills to practise | Project milestone |
+| --- | --- | --- |
+| Month 1 · Data | SQL joins and aggregates, pandas filtering and grouping, Git commits and diffs | Build a searchable database of Siege maps, operators and guides. |
+| Month 2 · Model evaluation | Train/validation splits, baselines, precision and recall | Compare two retinal image classifiers on the same validation split and investigate their errors. |
+| Month 3 · NLP | Tokenisation, TF-IDF and cosine similarity | Check how often a relevant Siege guide appears in the first three search results. |
+
+## Planned projects
+
+**Siege Coach** · Search guides by map, site and patch. Then suggest three operators based on the player's role and teammates' picks, with an explanation of what each choice adds to the team.
+
+**Learning game agents** · Start with [Snake](https://github.com/Misvayze/snake-game). Compare a random player, a rule-based player and a learning agent on the same starting seeds. Track their scores and record a match to see where the agent still struggles.
+
