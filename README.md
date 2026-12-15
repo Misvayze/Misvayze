@@ -1,4 +1,4 @@
-![Misvayze — Machine learning and computer vision. A crimson moon above contour-lined mountains.](assets/night-study.png)
+![Misvayze · Machine Learning × Computer Vision](assets/Misvayze-Banner.webp)
 
 I study Data Science and build image-processing tools in Python. My next focus is natural language processing, starting with search for game guides. Two of my projects start with the same question: which details in an image are worth keeping? In a Sudoku grid, one missing dash changes the puzzle. In a retinal image, colour distributions and local gradients become inputs to a classifier.
 
@@ -48,3 +48,5 @@ I've built a MySQL database and defined relationships between tables. I'm now st
 **Siege Coach** · Search guides by map, site and patch. Then suggest three operators based on the player's role and teammates' picks, with an explanation of what each choice adds to the team.
 
 **Learning game agents** · Start with [Snake](https://github.com/Misvayze/snake-game). Compare a random player, a rule-based player and a learning agent on the same starting seeds. Track their scores and record a match to see where the agent still struggles.
+
+![Python code generates a scatter plot whose points form the name Misvayze.](assets/Misvayze-Signature.gif)
